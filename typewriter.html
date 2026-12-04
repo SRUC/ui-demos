@@ -97,7 +97,7 @@
       const phrases = [
         "agriculture courses",
         "animal health courses",
-        "apprentices",
+        "apprenticeships",
         "business courses",
         "environmental courses",
         "equine courses",
@@ -130,7 +130,7 @@
             }
 
             if (!this.isTyping) return;
-            this.phraseIndex = (this.phraseIndex + 1 + Math.floor(Math.random() * (this.phrases.length - 1))) % this.phrases.length;
+            this.phraseIndex = (this.phraseIndex + 1) % this.phrases.length;
             await this.pause(250);
           }
         },
