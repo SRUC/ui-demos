@@ -111,6 +111,7 @@
         query: "",
         isTyping: true,
         phraseIndex: Math.floor(Math.random() * phrases.length),
+        direction: Math.random() < 0.5 ? 1 : -1,
 
         async startTyping() {
           while (this.isTyping) {
@@ -130,7 +131,7 @@
             }
 
             if (!this.isTyping) return;
-            this.phraseIndex = (this.phraseIndex + 1) % this.phrases.length;
+            this.phraseIndex = (this.phraseIndex + this.direction + this.phrases.length) % this.phrases.length;
             await this.pause(250);
           }
         },
