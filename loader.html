@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Growing leaf loader</title>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 2rem 1rem;
+      font-family: system-ui, sans-serif;
+      color: rgb(95, 95, 95);
+      background: #edf3ee;
+    }
+
+    h1,
+    h2 {
+      color: rgb(0, 75, 35);
+    }
+
+    main {
+      width: min(100%, 56rem);
+      margin: 0 auto;
+    }
+
+    .course-results {
+      display: grid;
+      gap: 1rem;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .course-result {
+      padding: 1.5rem;
+      border: 1px solid #d5e0d7;
+      border-radius: 0.75rem;
+      background: white;
+      box-shadow: 0 0.25rem 1rem rgb(35 53 42 / 6%);
+    }
+
+    .course-result h2 {
+      margin: 0 0 0.75rem;
+    }
+
+    .course-result p {
+      margin: 0.35rem 0;
+      line-height: 1.6;
+    }
+
+    .course-description {
+      margin-top: 1rem !important;
+    }
+
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      background: rgb(0 0 0 / 80%);
+    }
+
+    .loader-content {
+      display: grid;
+      justify-items: center;
+      gap: 0.75rem;
+      color: white;
+      text-align: center;
+    }
+
+    .leaf-loader {
+      width: 4rem;
+      height: 4rem;
+      overflow: visible;
+    }
+
+    .leaf-stem {
+      fill: none;
+      stroke: #b7e4c7;
+      stroke-linecap: round;
+      stroke-width: 2.5;
+      stroke-dasharray: 30;
+      stroke-dashoffset: 30;
+      animation: grow-stem 1.4s ease-out infinite;
+    }
+
+    .leaf {
+      fill: #74c69d;
+      transform-box: fill-box;
+      transform-origin: left bottom;
+      animation: grow-leaf 1.4s ease-out infinite;
+    }
+
+    .loader-label {
+      margin: 0;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+    }
+
+    [x-cloak] {
+      display: none !important;
+    }
+
+    @keyframes grow-stem {
+      0% {
+        stroke-dashoffset: 30;
+      }
+
+      55%, 100% {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes grow-leaf {
+      0%, 35% {
+        opacity: 0;
+        transform: scale(0);
+      }
+
+      65%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .leaf-stem,
+      .leaf {
+        animation-duration: 3s;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="results-heading">Course search results</h1>
+    <ul class="course-results" aria-labelledby="results-heading">
+      <li>
+        <article class="course-result">
+          <h2>Agriculture</h2>
+          <p>Campus: SRUC Edinburgh</p>
+          <p>Qualification: HNC Agriculture</p>
+          <p>Study mode: Full-time</p>
+          <p class="course-description">Explore the science and practice of producing healthy food while caring for the land, animals and communities that depend on it. This course introduces crop production, soil health, farm business, machinery, livestock care and the changing technologies shaping modern agriculture.</p>
+        </article>
+      </li>
+      <li>
+        <article class="course-result">
+          <h2>Animal Care</h2>
+          <p>Campus: SRUC Barony</p>
+          <p>Qualification: HNC Animal Care</p>
+          <p>Study mode: Full-time</p>
+          <p class="course-description">Build the knowledge and practical confidence needed to support animal health and welfare in a range of settings. You will study behaviour, nutrition, anatomy, handling, welfare legislation and the principles behind responsible care.</p>
+        </article>
+      </li>
+    </ul>
+  </main>
+
+  <div
+    class="loader-overlay"
+    x-data="{
+      loading: true,
+      init() {
+        const hideLoader = () => window.setTimeout(() => this.loading = false, 1500);
+        if (document.readyState === 'complete') hideLoader();
+        else window.addEventListener('load', hideLoader, { once: true });
+      }
+    }"
+    x-show="loading"
+    x-cloak
+    role="dialog"
+    aria-modal="true"
+    aria-label="Loading"
+  >
+    <div class="loader-content" role="status" aria-live="polite">
+      <svg class="leaf-loader" viewBox="0 0 48 48" aria-hidden="true">
+        <path class="leaf-stem" d="M24 42V14"></path>
+        <path class="leaf" d="M24 25C24 13 32 7 43 7c0 12-6 20-19 20Z"></path>
+        <path class="leaf" d="M24 34C24 25 18 20 8 20c0 9 5 15 16 16Z"></path>
+      </svg>
+      <p style="display:none" class="loader-label">Growing something good...</p>
+    </div>
+  </div>
+</body>
+</html>
