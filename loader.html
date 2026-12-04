@@ -86,16 +86,26 @@
       stroke: rgb(4,172,44);
       stroke-linecap: round;
       stroke-width: 2.5;
-      stroke-dasharray: 30;
-      stroke-dashoffset: 30;
-      animation: grow-stem 1.4s ease-out infinite;
+      stroke-dasharray: 36;
+      stroke-dashoffset: 36;
+      animation: grow-stem 1s ease-out infinite;
     }
 
     .leaf {
       fill: rgb(4,172,44);
+      opacity: 0;
       transform-box: fill-box;
-      transform-origin: left bottom;
-      animation: grow-leaf 1.4s ease-out infinite;
+      transform: scale(0);
+    }
+
+    .leaf--lower {
+      transform-origin: 100% 87.5%;
+      animation: grow-lower-leaf 1s ease-out infinite;
+    }
+
+    .leaf--upper {
+      transform-origin: 0% 100%;
+      animation: grow-upper-leaf 1s ease-out infinite;
     }
 
     .loader-label {
@@ -110,7 +120,7 @@
 
     @keyframes grow-stem {
       0% {
-        stroke-dashoffset: 30;
+        stroke-dashoffset: 36;
       }
 
       55%, 100% {
@@ -118,24 +128,30 @@
       }
     }
 
-    @keyframes grow-leaf {
-      0%, 35% {
+    @keyframes grow-lower-leaf {
+      0%, 20% {
         opacity: 0;
         transform: scale(0);
       }
 
-      65%, 100% {
+      40%, 100% {
         opacity: 1;
         transform: scale(1);
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .leaf-stem,
-      .leaf {
-        animation-duration: 3s;
+    @keyframes grow-upper-leaf {
+      0%, 35% {
+        opacity: 0;
+        transform: scale(0);
+      }
+
+      90%, 100% {
+        opacity: 1;
+        transform: scale(1);
       }
     }
+
   </style>
 </head>
 <body>
@@ -181,9 +197,9 @@
   >
     <div class="loader-content" role="status" aria-live="polite">
       <svg class="leaf-loader" viewBox="0 0 48 48" aria-hidden="true">
-        <path class="leaf-stem" d="M24 42V14"></path>
-        <path class="leaf" d="M24 25C24 13 32 7 43 7c0 12-6 20-19 20Z"></path>
-        <path class="leaf" d="M24 34C24 25 18 20 8 20c0 9 5 15 16 16Z"></path>
+        <path class="leaf-stem" d="M24 42V6"></path>
+        <path class="leaf leaf--upper" d="M24 25C24 16 30 9 40 9C40 18 35 25 24 25Z"></path>
+        <path class="leaf leaf--lower" d="M24 34C24 25 18 20 8 20c0 9 5 15 16 16Z"></path>
       </svg>
       <p style="display:none" class="loader-label">Growing something good...</p>
     </div>
